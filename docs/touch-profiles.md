@@ -10,10 +10,18 @@ show it. Tap **Save** to return to the game.
 
 The default halves of the screen control movement and view. Hold the on-screen
 **Q** button and use a second finger to select an item from the spawn menu.
+Tap **F1** to leave the spawn menu open for one-finger selection, then tap
+**F1** again to close it. The on-screen key follows your F1 binding. OpenGMoS
+sets F1 to `spawnmenu` when its existing binding is the stock help command.
 **Z**, **Ctrl**, **Mouse 1**, **Mouse 2**, **Wheel Up**, and **Wheel Down** use
 the same bindings as the corresponding hardware controls.
 Hold either attack button and drag that finger to aim while a second finger
 controls movement.
+
+The left movement area uses a floating joystick. It rests near the lower left
+and centers on the first movement touch. Drag in any direction to move
+progressively. Releasing your finger stops movement and returns the thumb to
+center. Existing movement regions and their bounds are used as-is.
 
 ## Profile format
 
@@ -37,6 +45,10 @@ installation so updates can preserve the player's layout.
     "sensitivity_x": 120,
     "sensitivity_y": 90,
     "button_animation": true,
+    "virtual_joystick": true,
+    "joystick_deadzone": 0.15,
+    "joystick_size": 0.125,
+    "hide_in_spawnmenu": true,
     "show_grid": true,
     "snap_to_grid": true
   },
@@ -66,6 +78,22 @@ next tap. Each button can disable animation with `"animate": false`, and
 the global `touch_button_animation` option controls feedback for the whole
 profile. Press animation changes the drawing only. Set `look_on_drag` to
 `true` or `false` to choose whether dragging a held action also aims.
+
+`joystick_size` is the joystick's radius as a fraction of the shorter
+screen dimension. `joystick_deadzone` is the fraction of thumb travel
+ignored at the center. Set `virtual_joystick` to `false` to use the
+legacy invisible movement area.
+
+With `hide_in_spawnmenu` enabled, controls stay visible over the spawn
+menu only when their `show_in_spawnmenu` field is true. The default keeps
+**F1**, **Edit** and **Menu** in place. These controls receive overlay taps.
+Setting `hide_in_spawnmenu` to false shows all controls while leaving only
+the allowlisted controls interactive over the menu. Other touches go to the
+spawn menu. **Edit** closes the spawn menu before opening the editor.
+
+The [complete spawn-menu example](touch-spawnmenu-example.json) includes
+the F1 entry and allowlist. Copy it into `garrysmod/touch/` as a separate
+profile, then select it with `touch_config_file touch-spawnmenu-example.json`.
 
 PNG filenames are relative to the active game directory. Copy custom images
 to `garrysmod/touch/` and reference them as `touch/name.png`. Images retain

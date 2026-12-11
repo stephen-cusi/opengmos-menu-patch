@@ -1,6 +1,6 @@
 # OpenGMoS 原生主菜单补丁
 
-这是 Android 上给原生 Source/VGUI 主菜单用的资源覆盖。下载 [补丁文件](garrysmod/resource/GameMenu.res) 或仓库 ZIP。补丁包含一份单独编写的菜单描述和 18 张原创透明触控图标。菜单使用游戏已有的界面样式和翻译。
+这是 Android 上给原生 Source/VGUI 主菜单用的资源覆盖。下载 [补丁文件](garrysmod/resource/GameMenu.res) 或仓库 ZIP。补丁包含一份单独编写的菜单描述和 21 张原创透明触控图标。菜单使用游戏已有的界面样式和翻译。
 
 ## 安装
 
@@ -18,6 +18,8 @@
 使用带「触控」选项页的 OpenGMoS 版本。将本仓库 [garrysmod/touch](garrysmod/touch) 里的 PNG 合并到游戏的 `garrysmod/touch/`。首次启用触控时，引擎会读取或生成 `garrysmod/touch/default.json`。如果已有配置，请保留该 JSON。旧版 `cfg/touch.json` 或 `cfg/touch.cfg` 可自动迁移。
 
 在地图内可以从「选项 → 触控」打开布局编辑器。命名配置、PNG 路径、VMT/VTF 和按压动画字段见 [触控配置格式](docs/touch-profiles.md)。
+
+在触控布局中点一下 F1 可持续打开生成菜单，再点 F1 关闭。默认只保留原位置的 F1、编辑和主菜单键。需要调整时，可在 JSON 中设置 `hide_in_spawnmenu` 和各按键的 `show_in_spawnmenu`。[完整示例配置](docs/touch-spawnmenu-example.json) 可复制到 `garrysmod/touch/` 作为独立配置，已有的 `default.json` 可以继续使用。
 
 ## 还原
 
