@@ -1,6 +1,6 @@
 # OpenGMoS 原生主菜单补丁
 
-这是 Android 上给原生 Source/VGUI 主菜单用的资源覆盖。下载 [补丁文件](garrysmod/resource/GameMenu.res) 或仓库 ZIP。补丁只含一份单独编写的菜单描述，使用游戏已有的界面样式和翻译。
+这是 Android 上给原生 Source/VGUI 主菜单用的资源覆盖。下载 [补丁文件](garrysmod/resource/GameMenu.res) 或仓库 ZIP。补丁包含一份单独编写的菜单描述和 14 张原创透明触控图标。菜单使用游戏已有的界面样式和翻译。
 
 ## 安装
 
@@ -13,8 +13,14 @@
 
 如果启动后仍是空白，先核对启动器实际使用的游戏目录。补丁只能提供菜单条目，仍需要游戏原有的 VGUI 字体、布局和基础资源。如果引擎没有开始游戏或插件菜单所需的功能，请安装包含这些功能的新版本。
 
+## 触控按键
+
+使用带「触控」选项页的 OpenGMoS 版本。将本仓库 [garrysmod/touch](garrysmod/touch) 里的 PNG 合并到游戏的 `garrysmod/touch/`。首次启用触控时，引擎会读取或生成 `garrysmod/touch/default.json`。如果已有配置，请保留该 JSON。旧版 `cfg/touch.json` 或 `cfg/touch.cfg` 可自动迁移。
+
+在地图内可以从「选项 → 触控」打开布局编辑器。命名配置、PNG 路径、VMT/VTF 和按压动画字段见 [触控配置格式](docs/touch-profiles.md)。
+
 ## 还原
 
-退出游戏，将备份的 `GameMenu.res` 放回原位。如果安装前没有该文件，移除本补丁添加的 `GameMenu.res` 即可。补丁不包含游戏资产、Lua 文件或二进制库。
+退出游戏，将备份的 `GameMenu.res` 放回原位。如果安装前没有该文件，移除本补丁添加的 `GameMenu.res` 即可。触控图标可按本仓库的文件清单移除。保留 `touch/default.json`、命名配置和自己添加的贴图。补丁中的图标是 OpenGMoS 新绘制的资源。
 
-仅做了静态核对，未在 Android 实机验证。
+已核对触控图标内容。实体触屏操作仍待验证。
