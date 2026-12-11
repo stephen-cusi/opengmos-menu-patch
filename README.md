@@ -1,6 +1,6 @@
 # OpenGMoS 原生主菜单补丁
 
-这是 Android 上给原生 Source/VGUI 主菜单用的资源覆盖。下载 [补丁文件](garrysmod/resource/GameMenu.res) 或仓库 ZIP。补丁包含一份单独编写的菜单描述和 21 张原创透明触控图标。菜单使用游戏已有的界面样式和翻译。
+这是 Android 上给原生 Source/VGUI 主菜单用的资源覆盖。下载 [补丁文件](garrysmod/resource/GameMenu.res) 或仓库 ZIP。补丁包含一份单独编写的菜单描述和 23 张原创透明触控图标。菜单使用游戏已有的界面样式和翻译。
 
 ## 安装
 
